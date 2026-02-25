@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>CSE160 - Assignment 5 Lighting</title>
+    <style>
+      body { margin: 0; background: #111; color: #eee; font-family: system-ui, Arial; }
+      #ui {
+        position: fixed; top: 12px; left: 12px; z-index: 10;
+        background: rgba(0,0,0,0.6); padding: 12px; border-radius: 10px;
+        width: 320px; line-height: 1.2;
+      }
+      label { display:block; margin-top: 8px; font-size: 13px; opacity: 0.9; }
+      input[type="range"] { width: 100%; }
+      button { margin-top: 8px; width: 100%; padding: 8px; border-radius: 8px; border: 0; cursor: pointer; }
+      canvas { display:block; width: 100vw; height: 100vh; }
+      .row { display:flex; gap: 8px; }
+      .row button { width: 50%; }
+      .small { font-size: 12px; opacity: 0.8; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <div class="row">
+        <button id="toggleLighting">Lighting: ON</button>
+        <button id="toggleNormals">Normals: OFF</button>
+      </div>
+
+      <div class="row">
+        <button id="togglePoint">Point Light: ON</button>
+        <button id="toggleSpot">Spot Light: ON</button>
+      </div>
+
+      <label>Point Light X <span id="lxv"></span></label>
+      <input id="lx" type="range" min="-5" max="5" step="0.01" value="2.5"/>
+
+      <label>Point Light Y <span id="lyv"></span></label>
+      <input id="ly" type="range" min="-5" max="5" step="0.01" value="2.0"/>
+
+      <label>Point Light Z <span id="lzv"></span></label>
+      <input id="lz" type="range" min="-5" max="5" step="0.01" value="2.5"/>
+
+      <label>Light Color (RGB)</label>
+      <input id="lr" type="range" min="0" max="1" step="0.01" value="1"/>
+      <input id="lg" type="range" min="0" max="1" step="0.01" value="1"/>
+      <input id="lb" type="range" min="0" max="1" step="0.01" value="1"/>
+
+      <label>Spot Cutoff (degrees) <span id="cutv"></span></label>
+      <input id="cut" type="range" min="5" max="45" step="0.1" value="18"/>
+
+      <div class="small">
+        Controls: <b>WASD</b> move, <b>Q/E</b> up/down, <b>Mouse drag</b> look.
+      </div>
+    </div>
+
+    <canvas id="webgl" width="800" height="600"></canvas>
+    <script src="./lib/cuon-matrix.js"></script>
+    <script src="./lib/cuon-utils.js"></script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
